@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network &amp; ELV Toolkit — حاسبات الشبكات والتيار الخفيف</title>
+<meta name="description" content="Free calculators for network and ELV engineers: CCTV storage & bandwidth, PoE budget, IPv4 subnet, and UPS runtime.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Network &amp; ELV Toolkit</div>
+      <button id="langToggle" class="btn ghost" type="button">English</button>
+    </div>
+    <h1 data-i18n="title">حاسبات الشبكات والتيار الخفيف</h1>
+    <p class="subtitle" data-i18n="subtitle">أدوات سريعة لمهندس الشبكات وELV: تخزين الكاميرات، ميزانية PoE، حساب الشبكات الفرعية، وزمن تشغيل UPS — من غير تسجيل ومن غير ما بياناتك تطلع من جهازك.</p>
+    <div class="hero-actions">
+      <button id="copySummary" class="btn primary" type="button" data-i18n="copy">نسخ ملخص النتائج</button>
+      <button id="printSummary" class="btn" type="button" data-i18n="print">طباعة / حفظ PDF</button>
+      <span id="copyStatus" class="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <!-- CCTV -->
+  <section class="card" aria-labelledby="cctvTitle">
+    <h2 id="cctvTitle" data-i18n="cctvTitle">📹 تخزين وباندويث الكاميرات CCTV</h2>
+    <form id="cctvForm" novalidate>
+      <label><span data-i18n="cameras">عدد الكاميرات</span><input name="cameras" type="number" min="1" step="1" value="16" required></label>
+      <label><span data-i18n="bitrate">Bitrate لكل كاميرا (Mbps)</span><input name="bitrateMbps" type="number" min="0.1" step="0.1" value="4" required></label>
+      <label><span data-i18n="days">أيام التسجيل</span><input name="days" type="number" min="1" step="1" value="30" required></label>
+      <label><span data-i18n="hours">ساعات التسجيل / يوم</span><input name="hoursPerDay" type="number" min="1" max="24" step="1" value="24" required></label>
+      <label><span data-i18n="motion">نسبة الحركة %</span><input name="motionPercent" type="number" min="1" max="100" step="1" value="50" required></label>
+    </form>
+    <div class="result" id="cctvResult" aria-live="polite"></div>
+    <p class="assumptions" data-i18n="cctvAssump">الافتراضات: Bitrate ثابت لكل كاميرا، والتسجيل بنسبة الحركة المدخلة من اليوم. النتيجة بالجيجابايت العشري (GB) زي ما مصنّعين الهارد بيحسبوا، وضيف هامش أمان قبل شراء التخزين.</p>
+  </section>
+
+  <!-- PoE -->
+  <section class="card" aria-labelledby="poeTitle">
+    <h2 id="poeTitle" data-i18n="poeTitle">🔌 ميزانية PoE للسويتش</h2>
+    <form id="poeForm" novalidate>
+      <label><span data-i18n="devices">عدد الأجهزة (كاميرات / أكسس بوينت)</span><input name="devices" type="number" min="1" step="1" value="24" required></label>
+      <label><span data-i18n="watts">استهلاك الجهاز الواحد (W)</span><input name="wattsPerDevice" type="number" min="0.1" step="0.1" value="12" required></label>
+      <label><span data-i18n="safety">هامش أمان %</span><input name="safetyPercent" type="number" min="0" max="100" step="1" value="20" required></label>
+      <label><span data-i18n="budget">ميزانية PoE للسويتش (W)</span><input name="switchBudgetW" type="number" min="1" step="1" value="370" required></label>
+    </form>
+    <div class="result" id="poeResult" aria-live="polite"></div>
+    <p class="assumptions" data-i18n="poeAssump">الافتراضات: كل الأجهزة بتسحب نفس القدرة في نفس الوقت، والهامش بيغطي ذروة التشغيل وفقد الكابلات. راجع داتاشيت السويتش والأجهزة قبل التنفيذ.</p>
+  </section>
+
+  <!-- Subnet -->
+  <section class="card" aria-labelledby="subnetTitle">
+    <h2 id="subnetTitle" data-i18n="subnetTitle">🌐 حاسبة الشبكة الفرعية Subnet</h2>
+    <form id="subnetForm" novalidate>
+      <label><span data-i18n="cidr">العنوان بصيغة CIDR</span><input name="cidrInput" type="text" value="192.168.1.10/24" dir="ltr" required></label>
+    </form>
+    <div class="result" id="subnetResult" aria-live="polite"></div>
+    <p class="assumptions" data-i18n="subnetAssump">IPv4 فقط. في /31 و/32 كل العناوين قابلة للاستخدام (روابط نقطة لنقطة أو عنوان جهاز واحد).</p>
+  </section>
+
+  <!-- UPS -->
+  <section class="card" aria-labelledby="upsTitle">
+    <h2 id="upsTitle" data-i18n="upsTitle">🔋 زمن تشغيل UPS تقديري</h2>
+    <form id="upsForm" novalidate>
+      <label><span data-i18n="load">الحمل (W)</span><input name="loadW" type="number" min="1" step="1" value="500" required></label>
+      <label><span data-i18n="ah">سعة البطارية (Ah)</span><input name="batteryAh" type="number" min="1" step="1" value="100" required></label>
+      <label><span data-i18n="volt">فولت البطارية (V)</span><input name="batteryVoltage" type="number" min="1" step="1" value="24" required></label>
+      <label><span data-i18n="eff">كفاءة الإنفرتر %</span><input name="efficiencyPercent" type="number" min="1" max="100" step="1" value="85" required></label>
+      <label><span data-i18n="dod">عمق التفريغ المسموح %</span><input name="depthOfDischargePercent" type="number" min="1" max="100" step="1" value="80" required></label>
+    </form>
+    <div class="result" id="upsResult" aria-live="polite"></div>
+    <p class="assumptions" data-i18n="upsAssump">تقدير تقريبي: الزمن الفعلي بيقل مع عمر البطارية وحرارتها ومعدل التفريغ. اعتبر النتيجة سقفًا متفائلًا وخطط بهامش.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p data-i18n="footer">أداة تقدير هندسية — النتائج للاسترشاد في التصميم الأولي، والاعتماد النهائي على داتاشيت الأجهزة ومعاينة الموقع.</p>
+</footer>
+
+<script src="calculators.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
